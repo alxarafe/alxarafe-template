@@ -1,0 +1,73 @@
+networks:
+  alxarafe_network:
+    name: ${PROJECT_NAME}_network
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: ${NGINX_CONTAINER}
+    restart: ${RESTART}
+    env_file: ".env"
+    ports:
+      - "${NGINX_HTTP_PORT}:80"
+    networks:
+      - alxarafe_network
+    volumes:
+      - ".:/var/www/html:rw"
+      - "./.docker/nginx/default.conf:/etc/nginx/conf.d/default.conf"
+    depends_on:
+      - php
+      - db
+
+  php:
+    container_name: ${PHP_CONTAINER}
+    restart: ${RESTART}
+    env_file: ".env"
+    build:
+      context: .
+      dockerfile: .docker/php/Dockerfile
+      args:
+        - PHP_VERSION=${PHP_VERSION}
+        - USER_ID=${USER_ID}
+        - GROUP_ID=${GROUP_ID}
+    networks:
+      - alxarafe_network
+    volumes:
+      - ".:/var/www/html:rw"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  db:
+    image: mariadb:${MARIADB_VERSION}
+    container_name: ${MARIADB_CONTAINER}
+    restart: ${RESTART}
+    env_file: ".env"
+    ports:
+      - "${MARIADB_PORT}:3306"
+    environment:
+      - MARIADB_DATABASE=${MARIADB_DATABASE}
+      - MARIADB_ROOT_PASSWORD=${MARIADB_ROOT_PASSWORD}
+    networks:
+      - alxarafe_network
+    volumes:
+      - db_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: ${PHPMYADMIN_CONTAINER}
+    restart: ${RESTART}
+    env_file: ".env"
+    ports:
+      - "${PHPMYADMIN_PORT}:80"
+    environment:
+      - PMA_HOST=${MARIADB_CONTAINER}
+      - PMA_PORT=3306
+      - MYSQL_ROOT_PASSWORD=${MARIADB_ROOT_PASSWORD}
+    networks:
+      - alxarafe_network
+    depends_on:
+      - db
+
+volumes:
+  db_data:
+    name: ${PROJECT_NAME}_db_data

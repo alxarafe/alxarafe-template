@@ -1,0 +1,23 @@
+{
+    "main": {
+        "path": "/var/www/html/public",
+        "url": "http://localhost:8080",
+        "theme": "alxarafe",
+        "language": "es",
+        "timezone": "Europe/Madrid"
+    },
+    "db": {
+        "type": "mysql",
+        "host": "db",
+        "user": "root",
+        "pass": "root",
+        "name": "my-alxarafe-project_db",
+        "port": "3306",
+        "prefix": "alx_",
+        "charset": "utf8mb4",
+        "collation": "utf8mb4_unicode_ci"
+    },
+    "security": {
+        "debug": "1"
+    }
+}

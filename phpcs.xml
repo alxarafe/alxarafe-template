@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<ruleset name="AlxarafeStandard">
+    <description>Alxarafe Coding Standard</description>
+    <arg name="colors"/>
+    <arg value="p"/>
+    <rule ref="PSR12"/>
+    <file>Modules</file>
+    <file>public/index.php</file>
+    <exclude-pattern>vendor/*</exclude-pattern>
+</ruleset>

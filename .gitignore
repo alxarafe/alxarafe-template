@@ -1,0 +1,10 @@
+vendor/
+.env
+config.json
+public/themes/
+public/assets/
+tmp/
+var/
+.phpunit.cache/
+.DS_Store
+*.log
